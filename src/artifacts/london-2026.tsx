@@ -36,7 +36,7 @@ type Speaker = { name: string; title: string; image?: string; role?: string };
 
 const parliamentSpeakers: Speaker[] = [
   { name: 'Dame Chi Onwurah MP', title: 'Chair of the Commons Science, Innovation and Technology Committee', image: '/ChiOnwurah.jpg', role: 'Host' },
-  { name: 'Iqbal Mohamed MP', title: 'Led the December 2025 Westminster Hall debate on AI safety', role: 'Host' },
+  { name: 'Iqbal Mohamed MP', title: 'Led the December 2025 Westminster Hall debate on AI safety', image: '/IqbalMohamed.jpg', role: 'Host' },
   { name: 'Stuart Russell', title: 'Professor of Computer Science, UC Berkeley', image: '/StuartRussell.jpeg', role: 'Keynote' },
   { name: 'Brando Benifei MEP', title: 'Co-rapporteur and lead architect of the EU AI Act', image: '/BrandoBenifei.jpg', role: 'Closing keynote' },
   { name: 'Lord Tim Clement-Jones', title: 'Co-chair of the All-Party Parliamentary Group on AI', image: '/TimClementJones.jpg' },
@@ -44,17 +44,20 @@ const parliamentSpeakers: Speaker[] = [
 ];
 
 const weekendSpeakers: Speaker[] = [
-  { name: 'Maxime Fournes', title: 'PauseAI', image: '/MaximeFournes.jpg' },
-  { name: 'Irina Tavera', title: 'PauseAI', image: '/IrinaTavera.jpg' },
-  { name: 'Matilda da Rui', title: 'PauseAI', image: '/MatildaDaRui.jpeg' },
-  { name: 'Joseph Miller', title: 'PauseAI UK', image: '/JosephMiller.jpg' },
   { name: 'Andrea Miotti', title: 'ControlAI', image: '/AndreaMiotti.jpg' },
-  { name: 'Charbel-Raphaël Segerie', title: 'CeSIA (French Center for AI Safety)' },
+  { name: 'Charbel-Raphaël Segerie', title: 'CeSIA (French Center for AI Safety)', image: '/CharbelRaphaelSegerie.jpg' },
   { name: 'John Sherman', title: 'AI Risk Network', image: '/JohnSherman.jpeg' },
   { name: 'Jeremy Perret', title: 'Suboptimal AI' },
-  { name: 'Didier Coeurnelle', title: 'PauseAI Belgium', image: '/DidierCoeurnelle.jpg' },
-  { name: 'Toby Buckle', title: 'Political Philosophy Podcast' },
+  { name: 'Toby Buckle', title: 'Political Philosophy Podcast', image: '/TobyBuckle.jpg' },
   { name: 'Anna Stewart', title: 'CTVC' },
+];
+
+const hosts: Speaker[] = [
+  { name: 'Joseph Miller', title: 'PauseAI UK', image: '/JosephMiller.jpg' },
+  { name: 'Matilda da Rui', title: 'PauseAI', image: '/MatildaDaRui.jpeg' },
+  { name: 'Irina Tavera', title: 'PauseAI', image: '/IrinaTavera.jpg' },
+  { name: 'Maxime Fournes', title: 'PauseAI', image: '/MaximeFournes.jpg' },
+  { name: 'Didier Coeurnelle', title: 'PauseAI Belgium', image: '/DidierCoeurnelle.jpg' },
 ];
 
 const galleryPhotos = [
@@ -354,18 +357,37 @@ export default function PauseConLondon2026() {
 
       {/* Weekend speakers */}
       <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <h2 style={{ ...sectionHeading, marginBottom: '0.5rem' }}>Weekend speakers</h2>
           <p style={{ textAlign: 'center', color: colors.subtext, fontSize: '0.95rem', marginBottom: '2.5rem' }}>
             Talks and workshops on Saturday 5 and Sunday 6 September.
           </p>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
+            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
             gap: isMobile ? '1rem' : '1.25rem'
           }}>
             {weekendSpeakers.map((person) => (
               <SpeakerCard key={person.name} person={person} isMobile={isMobile} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Hosts */}
+      <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
+        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+          <h2 style={sectionHeading}>Hosts</h2>
+          <div style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: isMobile ? '1rem' : '1.25rem'
+          }}>
+            {hosts.map((person) => (
+              <div key={person.name} style={{ width: isMobile ? 'calc(50% - 0.5rem)' : 'calc((100% - 2.5rem) / 3)' }}>
+                <SpeakerCard person={person} isMobile={isMobile} />
+              </div>
             ))}
           </div>
         </div>
