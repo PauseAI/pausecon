@@ -34,7 +34,7 @@ const pastEditions = [
     title: 'PauseCon London',
     date: 'September 2026',
     summary: 'Our third edition: a weekend of training, talks and outreach in London, followed by a panel with UK politicians with legislative expertise on AI.',
-    image: '/PauseConFacebookLondon2026Logo.jpg',
+    image: '/london-2026-photos/parliament-committee-room.jpg',
     href: '/london-2026',
   },
   {
@@ -240,10 +240,10 @@ export default function PauseConHome() {
             marginBottom: '0.75rem',
             letterSpacing: '-0.02em'
           }}>
-            Looking for PauseCon London?
+            PauseCon UK 2027
           </h2>
           <p style={{ fontSize: '1rem', color: colors.subtext, lineHeight: '1.7', marginBottom: '1.75rem' }}>
-            PauseCon London is now PauseAI UK's yearly convention.
+            PauseAI UK's yearly convention.
           </p>
           <a
             href={UK_PAUSECON_URL}
@@ -275,7 +275,7 @@ export default function PauseConHome() {
               letterSpacing: '0.02em'
             }}
           >
-            PauseCon UK 2027 →
+            Find out more →
           </a>
         </div>
       </section>

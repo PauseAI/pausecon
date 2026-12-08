@@ -32,8 +32,102 @@ const whatHappened = [
   },
 ];
 
+type Speaker = { name: string; title: string; image?: string; role?: string };
+
+const parliamentSpeakers: Speaker[] = [
+  { name: 'Dame Chi Onwurah MP', title: 'Chair of the Commons Science, Innovation and Technology Committee', image: '/ChiOnwurah.jpg', role: 'Host' },
+  { name: 'Iqbal Mohamed MP', title: 'Led the December 2025 Westminster Hall debate on AI safety', role: 'Host' },
+  { name: 'Stuart Russell', title: 'Professor of Computer Science, UC Berkeley', image: '/StuartRussell.jpeg', role: 'Keynote' },
+  { name: 'Brando Benifei MEP', title: 'Co-rapporteur and lead architect of the EU AI Act', image: '/BrandoBenifei.jpg', role: 'Closing keynote' },
+  { name: 'Lord Tim Clement-Jones', title: 'Co-chair of the All-Party Parliamentary Group on AI', image: '/TimClementJones.jpg' },
+  { name: 'Lord Lionel Tarassenko', title: 'Crossbench peer and President of Reuben College, Oxford', image: '/LionelTarassenko.jpg' },
+];
+
+const weekendSpeakers: Speaker[] = [
+  { name: 'Maxime Fournes', title: 'PauseAI', image: '/MaximeFournes.jpg' },
+  { name: 'Irina Tavera', title: 'PauseAI', image: '/IrinaTavera.jpg' },
+  { name: 'Matilda da Rui', title: 'PauseAI', image: '/MatildaDaRui.jpeg' },
+  { name: 'Joseph Miller', title: 'PauseAI UK', image: '/JosephMiller.jpg' },
+  { name: 'Andrea Miotti', title: 'ControlAI', image: '/AndreaMiotti.jpg' },
+  { name: 'Charbel-Raphaël Segerie', title: 'CeSIA (French Center for AI Safety)' },
+  { name: 'John Sherman', title: 'AI Risk Network', image: '/JohnSherman.jpeg' },
+  { name: 'Jeremy Perret', title: 'Suboptimal AI' },
+  { name: 'Didier Coeurnelle', title: 'PauseAI Belgium', image: '/DidierCoeurnelle.jpg' },
+  { name: 'Toby Buckle', title: 'Political Philosophy Podcast' },
+  { name: 'Anna Stewart', title: 'CTVC' },
+];
+
+const galleryPhotos = [
+  { src: '/london-2026-photos/parliament-committee-room.jpg', alt: 'A full committee room in the Houses of Parliament, with attendees at long wooden desks turning to face the camera, under chandeliers and portraits.' },
+  { src: '/london-2026-photos/speaker-in-parliament.jpg', alt: 'Brando Benifei MEP speaks into a microphone at the front of a wood-panelled committee room in Parliament.' },
+  { src: '/london-2026-photos/speakers-at-committee-desk.jpg', alt: 'Speakers and organisers at the committee room desk in Parliament. Seated, left to right: Lord Tim Clement-Jones, Stuart Russell, Brando Benifei MEP, Dame Chi Onwurah MP and Lord Lionel Tarassenko. Standing behind them are others including Reuben Pritchard, Clare Norburn, Joseph Miller and Iqbal Mohamed MP.' },
+  { src: '/london-2026-photos/main-hall.jpg', alt: 'A full, sunlit hall of PauseCon attendees, many in orange shirts, listening to a talk from round tables.' },
+];
+
+const initials = (name: string) =>
+  name.replace(/^(Dame|Lord)\s+/, '').split(/\s+/).filter((w) => /^[A-Z]/.test(w) && w !== 'MP' && w !== 'MEP').slice(0, 2).map((w) => w[0]).join('');
+
+function SpeakerCard({ person, isMobile }: { person: Speaker; isMobile: boolean }) {
+  const size = isMobile ? '80px' : '100px';
+  return (
+    <div style={{
+      backgroundColor: colors.cardBackground,
+      padding: '1.25rem 1rem',
+      borderRadius: '0.75rem',
+      border: `1px solid ${colors.cardBorder}`,
+      textAlign: 'center'
+    }}>
+      {person.image ? (
+        <img
+          src={person.image}
+          alt={person.name}
+          loading="lazy"
+          style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', margin: '0 auto 0.75rem' }}
+        />
+      ) : (
+        <div aria-hidden="true" style={{
+          width: size,
+          height: size,
+          borderRadius: '50%',
+          margin: '0 auto 0.75rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'rgba(255, 152, 30, 0.12)',
+          border: '1px solid rgba(255, 152, 30, 0.35)',
+          color: colors.primary,
+          fontSize: isMobile ? '1.5rem' : '1.8rem',
+          fontWeight: '600'
+        }}>
+          {initials(person.name)}
+        </div>
+      )}
+      <h3 style={{ fontSize: isMobile ? '0.9rem' : '0.95rem', fontWeight: '600', marginBottom: '0.25rem', lineHeight: '1.3' }}>
+        {person.name}
+      </h3>
+      <p style={{ fontSize: '0.75rem', color: colors.subtext, lineHeight: '1.4', marginBottom: person.role ? '0.5rem' : 0 }}>
+        {person.title}
+      </p>
+      {person.role && (
+        <span style={{
+          display: 'inline-block',
+          fontSize: '0.65rem',
+          fontWeight: '600',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          color: colors.primary,
+          opacity: 0.85
+        }}>
+          {person.role}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export default function PauseConLondon2026() {
   const [isMobile, setIsMobile] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
   const [navHeight, setNavHeight] = useState(0);
   const navRef = useRef<HTMLDivElement>(null);
   const currentYear = new Date().getFullYear();
@@ -182,6 +276,23 @@ export default function PauseConLondon2026() {
         </p>
       </section>
 
+      {/* Banner photo */}
+      <section style={{ padding: isMobile ? '0 1rem' : '0 2rem' }}>
+        <div style={{
+          maxWidth: '1200px',
+          margin: '0 auto',
+          borderRadius: '0.75rem',
+          overflow: 'hidden',
+          border: `1px solid ${colors.cardBorder}`
+        }}>
+          <img
+            src="/london-2026-photos/group-cheering.jpg"
+            alt="About 80 PauseCon attendees in orange PauseAI shirts cheer with their arms raised, beneath two PauseCon '26 London banners."
+            style={{ display: 'block', width: '100%', height: 'auto' }}
+          />
+        </div>
+      </section>
+
       {/* About */}
       <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
         <div style={{ maxWidth: '780px', margin: '0 auto' }}>
@@ -215,6 +326,46 @@ export default function PauseConLondon2026() {
                   {item.description}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Parliament speakers */}
+      <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <h2 style={{ ...sectionHeading, marginBottom: '0.5rem' }}>Confronting AI Risk</h2>
+          <p style={{ textAlign: 'center', color: colors.subtext, fontSize: '0.95rem', lineHeight: '1.6', marginBottom: '2.5rem' }}>
+            Monday 7 September, Committee Room 14, Houses of Parliament.
+            <br />
+            A conference on the national security and existential risks of frontier AI development.
+          </p>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
+            gap: isMobile ? '1rem' : '1.25rem'
+          }}>
+            {parliamentSpeakers.map((person) => (
+              <SpeakerCard key={person.name} person={person} isMobile={isMobile} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Weekend speakers */}
+      <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <h2 style={{ ...sectionHeading, marginBottom: '0.5rem' }}>Weekend speakers</h2>
+          <p style={{ textAlign: 'center', color: colors.subtext, fontSize: '0.95rem', marginBottom: '2.5rem' }}>
+            Talks and workshops on Saturday 5 and Sunday 6 September.
+          </p>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
+            gap: isMobile ? '1rem' : '1.25rem'
+          }}>
+            {weekendSpeakers.map((person) => (
+              <SpeakerCard key={person.name} person={person} isMobile={isMobile} />
             ))}
           </div>
         </div>
@@ -289,6 +440,66 @@ export default function PauseConLondon2026() {
           </div>
         </div>
       </section>
+
+      {/* Photo Gallery */}
+      <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <h2 style={sectionHeading}>Photos</h2>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+            gap: '1rem'
+          }}>
+            {galleryPhotos.map((photo) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => setSelectedPhoto(photo.src)}
+                style={{
+                  cursor: 'zoom-in',
+                  padding: 0,
+                  background: 'none',
+                  borderRadius: '0.5rem',
+                  overflow: 'hidden',
+                  aspectRatio: '4 / 3',
+                  border: `1px solid ${colors.cardBorder}`
+                }}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      {selectedPhoto && (
+        <div
+          onClick={() => setSelectedPhoto(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.92)',
+            zIndex: 2000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '2rem',
+            cursor: 'zoom-out'
+          }}
+        >
+          <img
+            src={selectedPhoto}
+            alt={galleryPhotos.find((p) => p.src === selectedPhoto)?.alt ?? ''}
+            style={{ maxWidth: '100%', maxHeight: '100%', borderRadius: '0.5rem' }}
+          />
+        </div>
+      )}
 
       {/* Supported by */}
       <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
