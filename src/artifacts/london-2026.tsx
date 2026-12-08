@@ -47,7 +47,7 @@ const weekendSpeakers: Speaker[] = [
   { name: 'Andrea Miotti', title: 'ControlAI', image: '/AndreaMiotti.jpg' },
   { name: 'Charbel-Raphaël Segerie', title: 'CeSIA (French Center for AI Safety)', image: '/CharbelRaphaelSegerie.jpg' },
   { name: 'John Sherman', title: 'AI Risk Network', image: '/JohnSherman.jpeg' },
-  { name: 'Jeremy Perret', title: 'Suboptimal AI' },
+  { name: 'Jeremy Perret', title: 'Suboptimal AI', image: '/JeremyPerret.jpg' },
   { name: 'Didier Coeurnelle', title: 'PauseAI Belgium', image: '/DidierCoeurnelle.jpg' },
   { name: 'Toby Buckle', title: 'Political Philosophy Podcast', image: '/TobyBuckle.jpg' },
   { name: 'Anna Stewart', title: 'CTVC', image: '/AnnaStewart.jpg' },
