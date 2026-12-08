@@ -17,11 +17,13 @@ const colors = {
 const UK_PAUSECON_URL = 'https://pauseai.uk/pausecon-uk-2027';
 
 const pastSpeakers = [
-  { name: 'Stuart Russell', title: 'Professor of Computer Science', org: 'UC Berkeley', image: '/StuartRussell.jpeg', edition: 'Brussels 2026' },
+  { name: 'Stuart Russell', title: 'Professor of Computer Science', org: 'UC Berkeley', image: '/StuartRussell.jpeg', edition: 'Brussels & London 2026' },
   { name: 'Connor Leahy', title: 'CEO', org: 'Conjecture', image: '/ConnorLeahy.jpg', edition: 'London 2025' },
-  { name: 'Brando Benifei', title: 'Member of European Parliament', org: 'Lead architect of the EU AI Act', image: '/BrandoBenifei.jpg', edition: 'Brussels 2026' },
+  { name: 'Dame Chi Onwurah MP', title: 'Chair', org: 'Commons Science, Innovation and Technology Committee', image: '/ChiOnwurah.jpg', edition: 'London 2026' },
+  { name: 'Brando Benifei', title: 'Member of European Parliament', org: 'Lead architect of the EU AI Act', image: '/BrandoBenifei.jpg', edition: 'Brussels & London 2026' },
   { name: 'Robert Miles', title: 'YouTuber & AI Safety Communicator', org: '', image: '/RobertMiles.jpg', edition: 'London 2025' },
   { name: 'Saskia Bricmont', title: 'Member of European Parliament', org: 'Greens/EFA', image: '/SaskiaBricmont.jpg', edition: 'Brussels 2026' },
+  { name: 'Lord Tim Clement-Jones', title: 'Co-chair', org: 'All-Party Parliamentary Group on AI', image: '/TimClementJones.jpg', edition: 'London 2026' },
   { name: 'Kat Woods', title: 'Founder', org: 'Nonlinear & Charity Entrepreneurship', image: '/KatWoods.jpg', edition: 'London 2025' },
   { name: 'Victor Negrescu', title: 'Vice-President', org: 'European Parliament', image: '/VictorNegrescu.jpg', edition: 'Brussels 2026' },
   { name: 'David Krueger', title: 'Assistant Professor', org: 'University of Montreal', image: '/DavidKrueger.jpg', edition: 'London 2025' },
@@ -302,7 +304,7 @@ export default function PauseConHome() {
           </p>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(5, 1fr)',
+            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
             gap: isMobile ? '1rem' : '1.25rem'
           }}>
             {pastSpeakers.map((person) => (
