@@ -590,12 +590,12 @@ export default function PauseConBrussels2026() {
             border: `1px solid ${colors.cardBorder}`
           }}>
             <img
-              src="/brussels-2026-photos/sign-making.jpg"
-              alt="PauseCon attendees around a table hand-lettering placards for the protest."
+              src="/brussels-2026-photos/protest.jpg"
+              alt="PauseAI protesters with placards, black balloons and a large PauseAI banner in front of the European Parliament in Brussels."
+              loading="lazy"
               style={{
                 width: '100%',
-                height: isMobile ? '250px' : '400px',
-                objectFit: 'cover',
+                height: 'auto',
                 display: 'block'
               }}
             />
