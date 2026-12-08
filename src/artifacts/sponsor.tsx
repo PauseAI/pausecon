@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import Footer from '../components/footer';
 
 const colors = {
   primary: 'rgb(255 152 30)',
@@ -23,7 +24,7 @@ const valueProps = [
   },
   {
     title: 'PauseCon fuels the PauseAI movement',
-    body: 'PauseCon is the only event centring on catastrophic risk that convenes AI-safety advocates, researchers, journalists and leaders. PauseCon Brussels attracted 80 attendees while PauseCon London will attract even more. Sponsorship enables PauseAI to bring more people to PauseCon, including those who otherwise would not have the means to attend.',
+    body: 'PauseCon is the only event centring on catastrophic risk that convenes AI-safety advocates, researchers, journalists and leaders. PauseCon Brussels attracted 80 attendees, and PauseCon London 2026 ended with a conference inside the Houses of Parliament. Sponsorship enables PauseAI to bring more people to PauseCon, including those who otherwise would not have the means to attend.',
   },
   {
     title: 'Align your brand with the most credible voice in AI safety',
@@ -152,10 +153,10 @@ export default function PauseConSponsor() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <a href="https://pauseai.info" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center' }}>
-              <img src="/PauseAI-icon.svg" alt="PauseAI" style={{ width: '32px', height: '32px' }} />
+              <img src="/PauseAI-icon.svg" alt="PauseAI" style={{ width: '32px', height: '32px', flexShrink: 0 }} />
             </a>
             <a href="/" style={{ textDecoration: 'none', color: colors.text }}>
-              <span style={{ fontSize: '1.5rem', fontWeight: '600' }}>PauseCon</span>
+              <span style={{ fontSize: isMobile ? '1.25rem' : '1.5rem', fontWeight: '600', whiteSpace: 'nowrap' }}>PauseCon Global</span>
             </a>
           </div>
 
@@ -655,18 +656,7 @@ export default function PauseConSponsor() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer style={{
-        padding: isMobile ? '2rem 1.5rem' : '3rem 2rem',
-        borderTop: `1px solid ${colors.cardBorder}`,
-        textAlign: 'center',
-        color: colors.subtext,
-        fontSize: '0.9rem',
-      }}>
-        <a href="/" style={{ color: colors.primary, textDecoration: 'none' }}>
-          ← Back to PauseCon
-        </a>
-      </footer>
+      <Footer isMobile={isMobile} backLink />
     </div>
   );
 }

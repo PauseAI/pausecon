@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import Footer from '../components/footer';
 
 const colors = {
   primary: 'rgb(255 152 30)', // Warm orange accent
@@ -14,25 +15,18 @@ const colors = {
   cardDark: '#18181B', // Zinc-900 equivalent
 };
 
-export default function PauseConLanding() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const galleryPhotos = [
+  { src: '/brussels-2026-photos/workshop-room.jpg', alt: 'A packed PauseCon Brussels workshop room, with attendees at tables turned towards a presentation.' },
+  { src: '/brussels-2026-photos/speaker.jpg', alt: 'Two facilitators at the front of a room, one speaking into a microphone beside a projected slide.' },
+  { src: '/brussels-2026-photos/conversation.jpg', alt: 'PauseCon Brussels attendees in discussion around a table.' },
+];
+
+export default function PauseConBrussels2026() {
   const [isMobile, setIsMobile] = useState(false);
   const [navHeight, setNavHeight] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
-  const currentYear = new Date().getFullYear();
   
-  // const speakers = [
-  //   { name: 'Joep Meindertsma', title: 'Founder of PauseAI', image: '/JoepMeindertsma.jpg' },
-  //   { name: 'Connor Leahy', title: 'CEO of Conjecture', image: '/ConnorLeahy.jpg' },
-  //   { name: 'Robert Miles', title: 'YouTuber', image: '/RobertMiles.jpg' },
-  //   { name: 'Kat Woods', title: 'Founder of Nonlinear and Charity Entrepreneurship', image: '/KatWoods.jpg' },
-  //   { name: 'David Krueger', title: 'Assistant Professor at the University of Montreal', image: '/DavidKrueger.jpg' },
-  //   { name: 'Tara Steele', title: 'Director of The Safe AI for Children Alliance', image: '/TaraSteele.jpg' },
-  //   { name: 'Rufo Guerreschi', title: 'Director of the Coalition for a Baruch Plan for AI', image: '/RufoGuerreschi.jpg' },
-  //   { name: 'Max Winga', title: 'Creator outreach at ControlAI', image: '/MaxWinga.jpg' },
-  // ];
-
   const team = [
     { name: 'Moritz Pohl', title: 'Volunteer', org: 'PauseAI', image: '/MoritzPohl.jpg' },
     { name: 'Joseph Miller', title: 'Director', org: 'PauseAI UK', image: '/JosephMiller.jpg' },
@@ -59,27 +53,13 @@ export default function PauseConLanding() {
     { name: 'Liron Shapira', image: '/LironShapira.jpg', talk: 'AI Activism Funnel', bio: 'Rationalist, entrepreneur, and host of Doom Debates – a show encouraging top experts to answer why we\'re all about to die or not.' },
     { name: 'David Wood', image: '/DavidWood.jpg', talk: 'Overcoming the AI Motivation Paradox', bio: 'Chair of London Futurists and author of 12 books about the future. Co-founded Symbian, whose OS powered the first 500 million smartphones.' },
     { name: 'Robert Whitfield', image: '/RobertWhitfield.jpg', talk: 'GAIGANow and AI Global Governance', bio: 'Campaigner for AI Global Governance for the past 7 years and convener of GAIGANow, the Global AI Governance Alliance.' },
-    { name: 'Maxime Fournes', image: '/MaximeFournes.jpg', talk: 'Why Pause?', bio: 'Former Deep Learning & ML expert with 10+ years of experience. Now leading Pause, dedicated to promoting responsible AI development and raising awareness about catastrophic risks.' },
+    { name: 'Maxime Fournes', image: '/MaximeFournes.jpg', talk: 'Why Pause?', bio: 'Former Deep Learning & ML expert with 10+ years of experience. Now leading PauseAI, dedicated to promoting responsible AI development and raising awareness about catastrophic risks.' },
     { name: 'Axiom', image: '/Axiom.jpg', talk: 'Coercion over Cooperation: Forcing Governments to Answer on AI Risk Using the ECHR', bio: 'Former stand-up comedian from Scotland who spent the last 6 months working on a legal procedure to force the UK government to take a public stance on AI existential risk.' },
   ];
-
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-    e.preventDefault();
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      if (isMobile) {
-        setIsMenuOpen(false);
-      }
-    }
-  };
 
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
-      if (window.innerWidth > 768) {
-        setIsMenuOpen(false);
-      }
     };
     
     checkMobile();
@@ -100,7 +80,14 @@ export default function PauseConLanding() {
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [isMenuOpen, isMobile]);
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelectedPhoto(null); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedPhoto]);
 
   return (
     <div style={{ 
@@ -126,124 +113,29 @@ export default function PauseConLanding() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <a href="https://pauseai.info" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center' }}>
-              <img src="/PauseAI-icon.svg" alt="PauseAI" style={{ width: '32px', height: '32px' }} />
+              <img src="/PauseAI-icon.svg" alt="PauseAI" style={{ width: '32px', height: '32px', flexShrink: 0 }} />
             </a>
             <a href="/" style={{ textDecoration: 'none', color: colors.text }}>
-              <span style={{ fontSize: '1.5rem', fontWeight: '600' }}>PauseCon</span>
+              <span style={{ fontSize: isMobile ? '1.25rem' : '1.5rem', fontWeight: '600', whiteSpace: 'nowrap' }}>PauseCon Global</span>
             </a>
           </div>
           
-          {/* Desktop Menu */}
-          {!isMobile && (
-            <div style={{
-              display: 'flex',
-              gap: '2.5rem',
-              alignItems: 'center'
-            }}>
-              {['About', 'Speakers', 'Facilitators', 'Programme', 'Photos', 'Protest', 'Team'].map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  onClick={(e) => scrollToSection(e, item.toLowerCase())}
-                  onMouseOver={(e) => { e.currentTarget.style.color = colors.white; }}
-                  onMouseOut={(e) => { e.currentTarget.style.color = colors.subtext; }}
-                  style={{
-                    color: colors.subtext,
-                    textDecoration: 'none',
-                    fontSize: '0.9rem',
-                    fontWeight: '500',
-                    transition: 'color 0.2s ease',
-                    letterSpacing: '0.01em'
-                  }}
-                >
-                  {item}
-                </a>
-              ))}
-              <a
-                href="/PauseConProgramme.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = 'rgba(255, 152, 30, 0.15)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 152, 30, 0.5)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = 'transparent';
-                  e.currentTarget.style.borderColor = 'rgba(255, 152, 30, 0.3)';
-                }}
-                style={{
-                  backgroundColor: 'transparent',
-                  color: colors.primary,
-                  padding: '0.5rem 1.25rem',
-                  borderRadius: '0.375rem',
-                  border: '1px solid rgba(255, 152, 30, 0.3)',
-                  fontWeight: '500',
-                  fontSize: '0.9rem',
-                  textDecoration: 'none',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                View Programme
-              </a>
-            </div>
-          )}
-          
-          {/* Mobile Menu Button */}
-          {isMobile && (
-            <button 
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              style={{ 
-                background: 'none',
-                border: 'none',
-                color: colors.text,
-                fontSize: '1.5rem',
-                cursor: 'pointer'
-              }}
-            >
-              {isMenuOpen ? '✕' : '☰'}
-            </button>
-          )}
+          <a
+            href="/"
+            style={{
+              color: colors.subtext,
+              textDecoration: 'none',
+              fontSize: '0.9rem',
+              fontWeight: '500',
+              letterSpacing: '0.01em',
+              whiteSpace: 'nowrap'
+            }}
+            onMouseOver={(e) => { e.currentTarget.style.color = colors.white; }}
+            onMouseOut={(e) => { e.currentTarget.style.color = colors.subtext; }}
+          >
+            {isMobile ? '← Back' : '← Back to PauseCon'}
+          </a>
         </div>
-        
-        {/* Mobile Menu */}
-        {isMenuOpen && isMobile && (
-          <div style={{
-            backgroundColor: 'rgba(0, 0, 0, 0.95)',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1.25rem',
-            borderTop: `1px solid ${colors.cardBorder}`
-          }}>
-            {['About', 'Speakers', 'Facilitators', 'Programme', 'Photos', 'Protest', 'Team'].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                onClick={(e) => scrollToSection(e, item.toLowerCase())}
-                style={{ color: colors.subtext, textDecoration: 'none', fontSize: '1rem', fontWeight: '500' }}
-              >
-                {item}
-              </a>
-            ))}
-            <a
-              href="/PauseConProgramme.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                backgroundColor: 'transparent',
-                color: colors.primary,
-                padding: '0.75rem 1.5rem',
-                borderRadius: '0.375rem',
-                border: '1px solid rgba(255, 152, 30, 0.3)',
-                fontWeight: '500',
-                textDecoration: 'none',
-                textAlign: 'center'
-              }}
-            >
-              View Programme
-            </a>
-          </div>
-        )}
       </nav>
 
       {/* Spacer for fixed navbar */}
@@ -298,7 +190,7 @@ export default function PauseConLanding() {
           color: colors.text,
           letterSpacing: '0.02em'
         }}>
-          21-23 February 2026
+          21–23 February 2026
         </p>
 
         <a
@@ -335,6 +227,23 @@ export default function PauseConLanding() {
         </a>
       </section>
 
+      {/* Banner photo */}
+      <section style={{ padding: isMobile ? '0 1rem' : '0 2rem' }}>
+        <div style={{
+          maxWidth: '1200px',
+          margin: '0 auto',
+          borderRadius: '0.75rem',
+          overflow: 'hidden',
+          border: `1px solid ${colors.cardBorder}`
+        }}>
+          <img
+            src="/brussels-2026-photos/european-parliament-panel.jpg"
+            alt="The PauseCon Brussels panel at the front of a European Parliament meeting room, beneath an EU flag, with attendees seated at desks."
+            style={{ display: 'block', width: '100%', height: 'auto' }}
+          />
+        </div>
+      </section>
+
       {/* About Section */}
       <section id="about" style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
         <div style={{ maxWidth: '850px', margin: '0 auto' }}>
@@ -346,7 +255,7 @@ export default function PauseConLanding() {
             lineHeight: '1.3',
             letterSpacing: '-0.02em'
           }}>
-            From Risk to Responsibility: Join the Strategic Summit for a Global AI Pause
+            From Risk to Responsibility: A Strategic Summit for a Global AI Pause
           </h2>
           <h3 style={{
             fontSize: isMobile ? '1.1rem' : '1.25rem',
@@ -356,7 +265,7 @@ export default function PauseConLanding() {
             color: colors.primary,
             letterSpacing: '0.01em'
           }}>
-            A 3-Day Summit to Build Strategy and Drive Political Action at the Heart of the EU
+            A 3-day summit to build strategy and drive political action at the heart of the EU
           </h3>
 
           <div style={{
@@ -367,13 +276,13 @@ export default function PauseConLanding() {
             border: `1px solid ${colors.cardBorder}`
           }}>
             <p style={{ marginBottom: '1.25rem', lineHeight: '1.75', fontSize: '1rem', color: colors.subtext }}>
-              The uncontrolled race for superintelligence continues, posing a significant risk of human extinction. But the political window to act is opening. This February, we are bringing our demand for a global, verifiable moratorium to the place where European law is made: Brussels.
+              The uncontrolled race for superintelligence continues, posing a significant risk of human extinction. But the political window to act is opening. In February 2026, we brought our demand for a global, verifiable moratorium to the place where European law is made: Brussels.
             </p>
             <p style={{ marginBottom: '1.25rem', lineHeight: '1.75', fontSize: '1rem', color: colors.subtext }}>
-              PauseCon 2 is <strong style={{ color: colors.text }}>not a typical conference</strong>. It is a <strong style={{ color: colors.text }}>high-impact, 3-day strategic summit</strong> designed to move the needle and position the European Union as a global initiator for an AI Pause.
+              PauseCon Brussels, our second PauseCon, was <strong style={{ color: colors.text }}>not a typical conference</strong>. It was a <strong style={{ color: colors.text }}>high-impact, 3-day strategic summit</strong> designed to position the European Union as a global initiator for an AI Pause.
             </p>
             <p style={{ lineHeight: '1.75', fontSize: '1rem', color: colors.subtext, marginBottom: 0 }}>
-              This event is about training, but also about <strong style={{ color: colors.text }}>real-world impact</strong>. If you are ready to move beyond discussion and contribute to tangible political change, this is your event.
+              It combined training with <strong style={{ color: colors.text }}>real-world impact</strong>: a public conference inside the European Parliament, participatory strategy workshops, and a demonstration on Place du Luxembourg.
             </p>
           </div>
 
@@ -384,21 +293,20 @@ export default function PauseConLanding() {
             textAlign: 'center',
             letterSpacing: '-0.01em'
           }}>
-            What to Expect
+            What We Did
           </h3>
 
           <div style={{
             display: 'grid',
-            gap: '1rem',
-            marginBottom: '2.5rem'
+            gap: '1rem'
           }}>
             {[
-              { title: 'Exclusive Access & Direct Lobbying', desc: 'The summit\'s centrepiece is a public conference held inside the European Parliament. This is a unique platform to present our policy proposals and engage directly with EU policymakers, their staff, and the Brussels political community.' },
-              { title: 'Strategic Workshops', desc: 'This is a participatory event. You will be briefed, but also co-create the strategy. We will draft the AI Moratorium Charter, finalise the policy documents for MEPs, and plan our public actions.' },
-              { title: 'High-Visibility Public Action', desc: 'We will hold a major, coordinated demonstration at the Place du Luxembourg, directly in front of the Parliament. Our goal is to gain maximum media and political attention.' },
-              { title: 'Community & Networking', desc: 'Connect with the dedicated experts, activists, and organisers who form the core of the PauseAI movement. Forge the alliances we need for the long-term international campaign.' }
-            ].map((item, index) => (
-              <div key={index} style={{
+              { title: 'Inside the European Parliament', desc: 'The summit\'s centrepiece was a public conference held inside the European Parliament: a platform to present our policy proposals and engage directly with EU policymakers, their staff and the Brussels political community.' },
+              { title: 'Strategic Workshops', desc: 'A participatory event: attendees were briefed and co-created the strategy, working on the AI Moratorium Charter, policy documents for MEPs and plans for public action.' },
+              { title: 'Public Action', desc: 'A coordinated demonstration at the Place du Luxembourg, directly in front of the Parliament.' },
+              { title: 'Community & Networking', desc: 'Experts, activists and organisers from the core of the PauseAI movement connected and forged alliances for the long-term international campaign.' }
+            ].map((item) => (
+              <div key={item.title} style={{
                 backgroundColor: colors.cardBackground,
                 padding: isMobile ? '1.25rem' : '1.5rem',
                 borderRadius: '0.5rem',
@@ -413,32 +321,6 @@ export default function PauseConLanding() {
               </div>
             ))}
           </div>
-
-          <div style={{
-            backgroundColor: 'rgba(255, 152, 30, 0.08)',
-            padding: isMobile ? '1.5rem' : '2rem',
-            marginBottom: '1.5rem',
-            borderRadius: '0.5rem',
-            textAlign: 'center',
-            border: '1px solid rgba(255, 152, 30, 0.2)'
-          }}>
-            <p style={{ fontSize: '1.1rem', fontWeight: '600', marginBottom: '0.75rem', color: colors.text }}>
-              Your commitment matters.
-            </p>
-            <p style={{ fontSize: '1rem', margin: 0, color: colors.subtext, lineHeight: '1.65' }}>
-              Participation is <strong style={{ color: colors.primary }}>free of charge</strong>. We provide <strong style={{ color: colors.primary }}>accommodation</strong> and cover part of the catering costs.
-            </p>
-          </div>
-
-          <p style={{
-            fontSize: '1rem',
-            lineHeight: '1.7',
-            textAlign: 'center',
-            color: colors.subtext,
-            fontStyle: 'italic'
-          }}>
-            We are removing the barriers so that we can focus on what matters most: achieving maximum impact.
-          </p>
         </div>
       </section>
 
@@ -558,7 +440,7 @@ export default function PauseConLanding() {
             Session Facilitators
           </h2>
           <p style={{ fontSize: '1rem', textAlign: 'center', marginBottom: '3rem', color: colors.subtext }}>
-            Leading discussions and workshops at PauseCon Brussels.
+            They led discussions and workshops at PauseCon Brussels.
           </p>
           <div style={{
             display: 'grid',
@@ -573,10 +455,18 @@ export default function PauseConLanding() {
                   borderRadius: '0.75rem',
                   overflow: 'hidden',
                   border: `1px solid ${colors.cardBorder}`,
-                  width: '100%'
+                  width: '100%',
+                  display: isMobile ? 'flex' : 'block'
                 }}
               >
-                <div style={{
+                <div style={isMobile ? {
+                  position: 'relative',
+                  width: '110px',
+                  minHeight: '140px',
+                  flexShrink: 0,
+                  alignSelf: 'stretch',
+                  overflow: 'hidden'
+                } : {
                   width: '100%',
                   aspectRatio: '4 / 5',
                   overflow: 'hidden'
@@ -584,7 +474,10 @@ export default function PauseConLanding() {
                   <img
                     src={facilitator.image}
                     alt={facilitator.name}
+                    loading="lazy"
                     style={{
+                      position: isMobile ? 'absolute' : 'static',
+                      inset: 0,
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
@@ -592,7 +485,7 @@ export default function PauseConLanding() {
                     }}
                   />
                 </div>
-                <div style={{ padding: '1rem', textAlign: 'center' }}>
+                <div style={{ padding: '1rem', textAlign: isMobile ? 'left' : 'center', flex: 1, minWidth: 0 }}>
                   <h3 style={{ fontSize: '1.05rem', fontWeight: '600', marginBottom: '0.25rem', color: colors.text }}>
                     {facilitator.name}
                   </h3>
@@ -622,7 +515,7 @@ export default function PauseConLanding() {
             Programme
           </h2>
           <p style={{ fontSize: '1rem', marginBottom: '2rem', color: colors.subtext }}>
-            View the full schedule for PauseCon Brussels 2026.
+            The full schedule for PauseCon Brussels 2026.
           </p>
           <a
             href="/PauseConProgramme.pdf"
@@ -644,215 +537,49 @@ export default function PauseConLanding() {
         </div>
       </section>
 
-      {/* Photos Section - London 2025 */}
+      {/* Photos */}
       <section id="photos" style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <h2 style={{
             fontSize: isMobile ? '1.75rem' : '2.25rem',
             fontWeight: '600',
-            marginBottom: '0.75rem',
+            marginBottom: '2.5rem',
             textAlign: 'center',
             color: colors.text,
             letterSpacing: '-0.02em'
           }}>
-            London 2025
+            Photos
           </h2>
-          <p style={{
-            fontSize: '1rem',
-            textAlign: 'center',
-            marginBottom: '2.5rem',
-            color: colors.subtext,
-            maxWidth: '600px',
-            margin: '0 auto 2.5rem'
-          }}>
-            Highlights from our inaugural conference.
-          </p>
-
           <div style={{
             display: 'grid',
-            gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))',
+            gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
             gap: '1rem'
           }}>
-            {[
-              'DSC01736.jpg',
-              'DSC01851.jpg',
-              'DSC01877.jpg',
-              'DSC01893.jpg',
-              'DSC01941.jpg',
-              'DSC01943 (2).jpg'
-            ].map((photo, index) => (
-              <div
-                key={index}
-                onClick={() => setSelectedPhoto(photo)}
+            {galleryPhotos.map((photo) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => setSelectedPhoto(photo.src)}
                 style={{
+                  cursor: 'zoom-in',
+                  padding: 0,
+                  background: 'none',
                   borderRadius: '0.5rem',
                   overflow: 'hidden',
-                  transition: 'transform 0.2s ease, opacity 0.2s ease',
-                  cursor: 'pointer'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'scale(1.02)';
-                  e.currentTarget.style.opacity = '0.9';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.opacity = '1';
+                  aspectRatio: '3 / 2',
+                  border: `1px solid ${colors.cardBorder}`
                 }}
               >
                 <img
-                  src={`/london-2025-photos/${photo}`}
-                  alt={`PauseCon London 2025 - Photo ${index + 1}`}
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    display: 'block'
-                  }}
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Speakers Section */}
-      {/* <section id="speakers" style={{ padding: '5rem 2rem', background: 'rgba(0, 0, 0, 0.4)' }}>
-        <h2 style={{ fontSize: isMobile ? '2rem' : '3rem', fontWeight: 'bold', marginBottom: '3rem', textAlign: 'center', color: colors.text }}>
-          Featured Speakers
-        </h2>
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 
-            window.innerWidth > 1200 ? 'repeat(4, 1fr)' :
-            window.innerWidth > 900 ? 'repeat(2, 1fr)' :
-            window.innerWidth > 600 ? 'repeat(2, 1fr)' :
-            '1fr',
-          gap: '1.5rem',
-          maxWidth: '1600px',
-          margin: '0 auto'
-        }}>
-          {speakers.map((speaker, index) => (
-            <div 
-              key={index} 
-              style={{ 
-                backgroundColor: colors.cardBackground, 
-                padding: '1.5rem', 
-                borderRadius: '0.5rem',
-                border: '2px solid ' + colors.cardBorder,
-                textAlign: 'center',
-                minWidth: '0', // Prevent grid item from overflowing
-                overflow: 'hidden'
-              }}
-            >
-              <div style={{ 
-                width: '120px', 
-                height: '120px', 
-                borderRadius: '50%',
-                margin: '0 auto 0.75rem',
-                overflow: 'hidden'
-              }}>
-                <img 
-                  src={speaker.image} 
-                  alt={speaker.name}
-                  style={{ 
-                    width: '100%', 
-                    height: '100%', 
-                    objectFit: 'cover',
-                    filter: 'grayscale(100%)'
-                  }} 
-                />
-              </div>
-              <h3 style={{ 
-                fontSize: '1.25rem', 
-                fontWeight: 'bold', 
-                marginBottom: '0.5rem',
-                overflow: 'hidden',
-                wordWrap: 'break-word',
-                textAlign: 'center',
-                color: colors.text
-              }}>
-                {speaker.name}
-              </h3>
-              <p style={{ 
-                fontSize: '0.875rem', 
-                color: colors.subtext,
-                overflow: 'hidden',
-                wordWrap: 'break-word',
-                textAlign: 'center',
-                display: 'block'
-              }}>
-                {speaker.title}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section> */}
-
-      {/* Schedule Section */}
-      {/* <section id="schedule" style={{ padding: '5rem 2rem', background: 'rgba(15, 15, 15, 0.3)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 style={{ fontSize: isMobile ? '2rem' : '3rem', fontWeight: 'bold', marginBottom: '1.5rem', textAlign: 'center', color: colors.text }}>
-            Our Schedule is Built to Maximise Impact
-          </h2>
-          <p style={{ fontSize: '1.1rem', textAlign: 'center', marginBottom: '3rem', color: colors.subtext, maxWidth: '800px', margin: '0 auto 3rem' }}>
-            Three intensive days of strategy, policymaking, and civic action at the heart of European power.
-          </p>
-        </div>
-      </section> */}
-
-      {/* CTA Section */}
-      <section style={{
-        padding: isMobile ? '3rem 1.5rem' : '4rem 2rem',
-        textAlign: 'center'
-      }}>
-        <h2 style={{
-          fontSize: isMobile ? '1.75rem' : '2.25rem',
-          fontWeight: '600',
-          marginBottom: '1rem',
-          color: colors.text,
-          letterSpacing: '-0.02em'
-        }}>
-          The Next PauseCon
-        </h2>
-        <p style={{
-          fontSize: '1rem',
-          marginBottom: '2rem',
-          maxWidth: '520px',
-          margin: '0 auto 2rem',
-          color: colors.subtext,
-          lineHeight: '1.6'
-        }}>
-          PauseCon returns in London in September 2026. Date, venue and programme to be announced.
-        </p>
-        <a
-          href="/"
-          onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = colors.primary;
-            e.currentTarget.style.color = colors.background;
-            e.currentTarget.style.boxShadow = '0 0 30px rgba(255, 152, 30, 0.3)';
-            e.currentTarget.style.transform = 'translateY(-2px)';
-          }}
-          onMouseOut={(e) => {
-            e.currentTarget.style.backgroundColor = 'transparent';
-            e.currentTarget.style.color = colors.primary;
-            e.currentTarget.style.boxShadow = 'none';
-            e.currentTarget.style.transform = 'translateY(0)';
-          }}
-          style={{
-            display: 'inline-block',
-            backgroundColor: 'transparent',
-            color: colors.primary,
-            padding: isMobile ? '0.875rem 2rem' : '1rem 3rem',
-            fontSize: isMobile ? '1rem' : '1.1rem',
-            borderRadius: '0.5rem',
-            border: '2px solid ' + colors.primary,
-            fontWeight: '600',
-            textDecoration: 'none',
-            transition: 'all 0.2s ease',
-            letterSpacing: '0.02em'
-          }}
-        >
-          See London 2026 →
-        </a>
       </section>
 
       {/* Protest Section */}
@@ -875,21 +602,22 @@ export default function PauseConLanding() {
             border: `1px solid ${colors.cardBorder}`
           }}>
             <img
-              src="/london-2025-photos/LondonProtest2025.jpg"
-              alt="PauseAI Protest"
+              src="/brussels-2026-photos/protest.jpg"
+              alt="PauseAI protesters with placards, black balloons and a large PauseAI banner in front of the European Parliament in Brussels."
+              loading="lazy"
               style={{
                 width: '100%',
-                height: isMobile ? '250px' : '400px',
-                objectFit: 'cover'
+                height: 'auto',
+                display: 'block'
               }}
             />
           </div>
           <p style={{ fontSize: '1rem', lineHeight: '1.75', color: colors.subtext, marginBottom: '1.5rem', textAlign: 'center', maxWidth: '600px', margin: '0 auto 1.5rem' }}>
-            On the final day of the conference, we will demonstrate outside the European Parliament to call for the EU to initiate negotiations for a global treaty to pause AI development.
+            On the final day of the conference, we demonstrated outside the European Parliament, calling on the EU to initiate negotiations for a global treaty to pause AI development.
           </p>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
             <div>
-              <p style={{ fontSize: '1.1rem', fontWeight: '600', color: colors.text, marginBottom: '0.15rem' }}>Monday, February 23</p>
+              <p style={{ fontSize: '1.1rem', fontWeight: '600', color: colors.text, marginBottom: '0.15rem' }}>Monday 23 February 2026</p>
               <p style={{ fontSize: '0.95rem', color: colors.primary, fontWeight: '500' }}>3:30 PM – 4:30 PM</p>
             </div>
             <p style={{ fontSize: '0.95rem', color: colors.subtext }}>Place du Luxembourg, Brussels</p>
@@ -952,14 +680,7 @@ export default function PauseConLanding() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer style={{
-        padding: '2rem 1.5rem',
-        textAlign: 'center',
-        borderTop: `1px solid ${colors.cardBorder}`
-      }}>
-        <p style={{ fontSize: '0.8rem', color: colors.subtext }}>© {currentYear} PauseCon</p>
-      </footer>
+      <Footer isMobile={isMobile} backLink />
 
       {/* Photo Modal */}
       {selectedPhoto && (
@@ -1002,8 +723,8 @@ export default function PauseConLanding() {
             }}
           >
             <img
-              src={`/london-2025-photos/${selectedPhoto}`}
-              alt="PauseCon London 2025"
+              src={selectedPhoto}
+              alt={galleryPhotos.find((p) => p.src === selectedPhoto)?.alt ?? ''}
               style={{
                 maxWidth: '100%',
                 maxHeight: '90vh',
