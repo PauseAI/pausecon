@@ -31,21 +31,21 @@ const pastSpeakers = [
 
 const pastEditions = [
   {
-    title: 'PauseCon London',
+    title: 'PauseCon London 2026',
     date: 'September 2026',
     summary: 'Our third edition: a weekend of training, talks and outreach in London, followed by a panel with UK politicians with legislative expertise on AI.',
     image: '/london-2026-photos/parliament-committee-room.jpg',
     href: '/london-2026',
   },
   {
-    title: 'PauseCon Brussels',
+    title: 'PauseCon Brussels 2026',
     date: 'February 2026',
     summary: 'A 3-day strategic summit at the European Parliament, bringing the demand for a global AI moratorium to the heart of EU policymaking.',
     image: '/PauseConBrusselsEU.jpg',
     href: '/brussels-2026',
   },
   {
-    title: 'PauseCon London',
+    title: 'PauseCon London 2025',
     date: 'June 2025',
     summary: 'The first PauseCon - a development and training conference for volunteers, culminating in our largest public protest to date.',
     image: '/london-2025-photos/LondonProtest2025.jpg',

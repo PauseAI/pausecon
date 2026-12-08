@@ -168,6 +168,13 @@ export default function PauseConLondon2026() {
 
   const paragraph = { marginBottom: '1.25rem', lineHeight: '1.75', fontSize: '1rem', color: colors.subtext };
 
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelectedPhoto(null); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedPhoto]);
+
   return (
     <div style={{
       background: 'radial-gradient(circle at top right, #3E6990 0%, #000000 60%)',
