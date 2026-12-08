@@ -23,7 +23,7 @@ const valueProps = [
   },
   {
     title: 'PauseCon fuels the PauseAI movement',
-    body: 'PauseCon is the only event centring on catastrophic risk that convenes AI-safety advocates, researchers, journalists and leaders. PauseCon Brussels attracted 80 attendees while PauseCon London will attract even more. Sponsorship enables PauseAI to bring more people to PauseCon, including those who otherwise would not have the means to attend.',
+    body: 'PauseCon is the only event centring on catastrophic risk that convenes AI-safety advocates, researchers, journalists and leaders. PauseCon Brussels attracted 80 attendees, and PauseCon London 2026 ended with a conference inside the Houses of Parliament. Sponsorship enables PauseAI to bring more people to PauseCon, including those who otherwise would not have the means to attend.',
   },
   {
     title: 'Align your brand with the most credible voice in AI safety',
