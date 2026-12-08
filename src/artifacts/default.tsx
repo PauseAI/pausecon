@@ -114,10 +114,10 @@ export default function PauseConHome() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <a href="https://pauseai.info" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center' }}>
-              <img src="/PauseAI-icon.svg" alt="PauseAI" style={{ width: '32px', height: '32px' }} />
+              <img src="/PauseAI-icon.svg" alt="PauseAI" style={{ width: '32px', height: '32px', flexShrink: 0 }} />
             </a>
             <a href="#home" onClick={(e) => scrollToSection(e, 'home')} style={{ textDecoration: 'none', color: colors.text }}>
-              <span style={{ fontSize: '1.5rem', fontWeight: '600' }}>PauseCon</span>
+              <span style={{ fontSize: isMobile ? '1.25rem' : '1.5rem', fontWeight: '600', whiteSpace: 'nowrap' }}>PauseCon Global</span>
             </a>
           </div>
 
@@ -195,13 +195,14 @@ export default function PauseConHome() {
         paddingRight: '1.5rem'
       }}>
         <h1 style={{
-          fontSize: isMobile ? '3.5rem' : '5.5rem',
+          fontSize: isMobile ? 'clamp(2rem, 11vw, 3.5rem)' : '5.5rem',
           fontWeight: '600',
           marginBottom: '0.5rem',
           letterSpacing: '-0.03em',
-          lineHeight: '1.1'
+          lineHeight: '1.1',
+          whiteSpace: 'nowrap'
         }}>
-          PauseCon
+          PauseCon Global
         </h1>
         <h2 style={{
           fontSize: isMobile ? '1.5rem' : '2rem',
@@ -210,7 +211,7 @@ export default function PauseConHome() {
           color: colors.subtext,
           letterSpacing: '0.05em'
         }}>
-          Global 2027 – to be announced
+          2027 – to be announced
         </h2>
         <p style={{
           fontSize: isMobile ? '1.05rem' : '1.2rem',

@@ -153,10 +153,10 @@ export default function PauseConSponsor() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <a href="https://pauseai.info" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center' }}>
-              <img src="/PauseAI-icon.svg" alt="PauseAI" style={{ width: '32px', height: '32px' }} />
+              <img src="/PauseAI-icon.svg" alt="PauseAI" style={{ width: '32px', height: '32px', flexShrink: 0 }} />
             </a>
             <a href="/" style={{ textDecoration: 'none', color: colors.text }}>
-              <span style={{ fontSize: '1.5rem', fontWeight: '600' }}>PauseCon</span>
+              <span style={{ fontSize: isMobile ? '1.25rem' : '1.5rem', fontWeight: '600', whiteSpace: 'nowrap' }}>PauseCon Global</span>
             </a>
           </div>
 

@@ -14,7 +14,7 @@ export default function NotFound() {
     }}>
       <a href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', color: '#F5F5F5', marginBottom: '3rem' }}>
         <img src="/PauseAI-icon.svg" alt="" style={{ width: '32px', height: '32px' }} />
-        <span style={{ fontSize: '1.5rem', fontWeight: '600' }}>PauseCon</span>
+        <span style={{ fontSize: '1.5rem', fontWeight: '600', whiteSpace: 'nowrap' }}>PauseCon Global</span>
       </a>
       <h1 style={{ fontSize: '2.25rem', fontWeight: '600', letterSpacing: '-0.02em', marginBottom: '1rem' }}>
         Page not found
