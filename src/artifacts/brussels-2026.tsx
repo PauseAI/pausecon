@@ -821,7 +821,7 @@ export default function PauseConLanding() {
           color: colors.subtext,
           lineHeight: '1.6'
         }}>
-          PauseCon returns in London in September 2026. Date, venue and programme to be announced.
+          The next global PauseCon is to be announced. Looking for PauseCon UK 2027? You'll find it on the PauseCon homepage.
         </p>
         <a
           href="/"
@@ -851,7 +851,7 @@ export default function PauseConLanding() {
             letterSpacing: '0.02em'
           }}
         >
-          See London 2026 →
+          See what's next →
         </a>
       </section>
 
