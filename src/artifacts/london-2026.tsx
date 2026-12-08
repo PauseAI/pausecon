@@ -49,7 +49,7 @@ const weekendSpeakers: Speaker[] = [
   { name: 'John Sherman', title: 'AI Risk Network', image: '/JohnSherman.jpeg' },
   { name: 'Jeremy Perret', title: 'Suboptimal AI' },
   { name: 'Toby Buckle', title: 'Political Philosophy Podcast', image: '/TobyBuckle.jpg' },
-  { name: 'Anna Stewart', title: 'CTVC' },
+  { name: 'Anna Stewart', title: 'CTVC', image: '/AnnaStewart.jpg' },
 ];
 
 const hosts: Speaker[] = [
