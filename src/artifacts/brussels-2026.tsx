@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import Footer from '../components/footer';
 
 const colors = {
   primary: 'rgb(255 152 30)', // Warm orange accent
@@ -25,7 +26,6 @@ export default function PauseConBrussels2026() {
   const [navHeight, setNavHeight] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
-  const currentYear = new Date().getFullYear();
   
   const team = [
     { name: 'Moritz Pohl', title: 'Volunteer', org: 'PauseAI', image: '/MoritzPohl.jpg' },
@@ -53,7 +53,7 @@ export default function PauseConBrussels2026() {
     { name: 'Liron Shapira', image: '/LironShapira.jpg', talk: 'AI Activism Funnel', bio: 'Rationalist, entrepreneur, and host of Doom Debates – a show encouraging top experts to answer why we\'re all about to die or not.' },
     { name: 'David Wood', image: '/DavidWood.jpg', talk: 'Overcoming the AI Motivation Paradox', bio: 'Chair of London Futurists and author of 12 books about the future. Co-founded Symbian, whose OS powered the first 500 million smartphones.' },
     { name: 'Robert Whitfield', image: '/RobertWhitfield.jpg', talk: 'GAIGANow and AI Global Governance', bio: 'Campaigner for AI Global Governance for the past 7 years and convener of GAIGANow, the Global AI Governance Alliance.' },
-    { name: 'Maxime Fournes', image: '/MaximeFournes.jpg', talk: 'Why Pause?', bio: 'Former Deep Learning & ML expert with 10+ years of experience. Now leading Pause, dedicated to promoting responsible AI development and raising awareness about catastrophic risks.' },
+    { name: 'Maxime Fournes', image: '/MaximeFournes.jpg', talk: 'Why Pause?', bio: 'Former Deep Learning & ML expert with 10+ years of experience. Now leading PauseAI, dedicated to promoting responsible AI development and raising awareness about catastrophic risks.' },
     { name: 'Axiom', image: '/Axiom.jpg', talk: 'Coercion over Cooperation: Forcing Governments to Answer on AI Risk Using the ECHR', bio: 'Former stand-up comedian from Scotland who spent the last 6 months working on a legal procedure to force the UK government to take a public stance on AI existential risk.' },
   ];
 
@@ -189,7 +189,7 @@ export default function PauseConBrussels2026() {
           color: colors.text,
           letterSpacing: '0.02em'
         }}>
-          21-23 February 2026
+          21–23 February 2026
         </p>
 
         <a
@@ -454,10 +454,18 @@ export default function PauseConBrussels2026() {
                   borderRadius: '0.75rem',
                   overflow: 'hidden',
                   border: `1px solid ${colors.cardBorder}`,
-                  width: '100%'
+                  width: '100%',
+                  display: isMobile ? 'flex' : 'block'
                 }}
               >
-                <div style={{
+                <div style={isMobile ? {
+                  position: 'relative',
+                  width: '110px',
+                  minHeight: '140px',
+                  flexShrink: 0,
+                  alignSelf: 'stretch',
+                  overflow: 'hidden'
+                } : {
                   width: '100%',
                   aspectRatio: '4 / 5',
                   overflow: 'hidden'
@@ -465,7 +473,10 @@ export default function PauseConBrussels2026() {
                   <img
                     src={facilitator.image}
                     alt={facilitator.name}
+                    loading="lazy"
                     style={{
+                      position: isMobile ? 'absolute' : 'static',
+                      inset: 0,
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
@@ -473,7 +484,7 @@ export default function PauseConBrussels2026() {
                     }}
                   />
                 </div>
-                <div style={{ padding: '1rem', textAlign: 'center' }}>
+                <div style={{ padding: '1rem', textAlign: isMobile ? 'left' : 'center', flex: 1, minWidth: 0 }}>
                   <h3 style={{ fontSize: '1.05rem', fontWeight: '600', marginBottom: '0.25rem', color: colors.text }}>
                     {facilitator.name}
                   </h3>
@@ -668,19 +679,7 @@ export default function PauseConBrussels2026() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer style={{
-        padding: isMobile ? '2.5rem 1.5rem' : '3rem 2rem',
-        borderTop: `1px solid ${colors.cardBorder}`,
-        textAlign: 'center',
-        color: colors.subtext,
-        fontSize: '0.9rem'
-      }}>
-        <p style={{ marginBottom: '0.5rem' }}>
-          <a href="/" style={{ color: colors.primary, textDecoration: 'none' }}>← Back to PauseCon</a>
-        </p>
-        <p>© {currentYear} PauseAI</p>
-      </footer>
+      <Footer isMobile={isMobile} backLink />
 
       {/* Photo Modal */}
       {selectedPhoto && (

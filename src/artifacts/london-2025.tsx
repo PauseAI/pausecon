@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import Footer from '../components/footer';
 
 const colors = {
   primary: 'rgb(255 152 30)',
@@ -46,7 +47,6 @@ export default function PauseConLondon2025() {
   const [navHeight, setNavHeight] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
-  const currentYear = new Date().getFullYear();
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 768);
@@ -360,19 +360,7 @@ export default function PauseConLondon2025() {
         </div>
       )}
 
-      {/* Footer */}
-      <footer style={{
-        padding: isMobile ? '2.5rem 1.5rem' : '3rem 2rem',
-        borderTop: `1px solid ${colors.cardBorder}`,
-        textAlign: 'center',
-        color: colors.subtext,
-        fontSize: '0.9rem'
-      }}>
-        <p style={{ marginBottom: '0.5rem' }}>
-          <a href="/" style={{ color: colors.primary, textDecoration: 'none' }}>← Back to PauseCon</a>
-        </p>
-        <p>© {currentYear} PauseAI</p>
-      </footer>
+      <Footer isMobile={isMobile} backLink />
     </div>
   );
 }

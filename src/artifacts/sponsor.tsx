@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import Footer from '../components/footer';
 
 const colors = {
   primary: 'rgb(255 152 30)',
@@ -655,18 +656,7 @@ export default function PauseConSponsor() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer style={{
-        padding: isMobile ? '2rem 1.5rem' : '3rem 2rem',
-        borderTop: `1px solid ${colors.cardBorder}`,
-        textAlign: 'center',
-        color: colors.subtext,
-        fontSize: '0.9rem',
-      }}>
-        <a href="/" style={{ color: colors.primary, textDecoration: 'none' }}>
-          ← Back to PauseCon
-        </a>
-      </footer>
+      <Footer isMobile={isMobile} backLink />
     </div>
   );
 }

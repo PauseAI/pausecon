@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import Footer from '../components/footer';
 
 const colors = {
   primary: 'rgb(255 152 30)',
@@ -133,7 +134,6 @@ export default function PauseConLondon2026() {
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
   const [navHeight, setNavHeight] = useState(0);
   const navRef = useRef<HTMLDivElement>(null);
-  const currentYear = new Date().getFullYear();
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 768);
@@ -557,27 +557,7 @@ export default function PauseConLondon2026() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer style={{
-        padding: isMobile ? '3rem 1.5rem' : '4rem 2rem',
-        borderTop: `1px solid ${colors.cardBorder}`,
-        textAlign: 'center',
-        color: colors.subtext,
-        fontSize: '0.9rem'
-      }}>
-        <p style={{ marginBottom: '1rem' }}>Organised by</p>
-        <div style={{ marginBottom: '1rem' }}>
-          <a href="https://pauseai.info" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block' }}>
-            <img src="/PauseAI-logo-white.svg" alt="PauseAI" style={{ height: '48px', width: 'auto' }} />
-          </a>
-        </div>
-        <p style={{ marginBottom: '1.5rem' }}>
-          <a href="https://pauseai.info" target="_blank" rel="noopener noreferrer" style={{ color: colors.primary, textDecoration: 'none' }}>
-            pauseai.info
-          </a>
-        </p>
-        <p style={{ marginBottom: 0 }}>© {currentYear} PauseAI</p>
-      </footer>
+      <Footer isMobile={isMobile} backLink />
     </div>
   );
 }
