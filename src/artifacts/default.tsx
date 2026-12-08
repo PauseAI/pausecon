@@ -243,7 +243,7 @@ export default function PauseConHome() {
             PauseCon UK 2027
           </h2>
           <p style={{ fontSize: '1rem', color: colors.subtext, lineHeight: '1.7', marginBottom: '1.75rem' }}>
-            PauseAI UK's yearly convention.
+            PauseAI UK's flagship training event, in London from 27 February to 2 March 2027.
           </p>
           <a
             href={UK_PAUSECON_URL}
