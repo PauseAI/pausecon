@@ -48,6 +48,7 @@ const weekendSpeakers: Speaker[] = [
   { name: 'Charbel-Raphaël Segerie', title: 'CeSIA (French Center for AI Safety)', image: '/CharbelRaphaelSegerie.jpg' },
   { name: 'John Sherman', title: 'AI Risk Network', image: '/JohnSherman.jpeg' },
   { name: 'Jeremy Perret', title: 'Suboptimal AI' },
+  { name: 'Didier Coeurnelle', title: 'PauseAI Belgium', image: '/DidierCoeurnelle.jpg' },
   { name: 'Toby Buckle', title: 'Political Philosophy Podcast', image: '/TobyBuckle.jpg' },
   { name: 'Anna Stewart', title: 'CTVC', image: '/AnnaStewart.jpg' },
 ];
@@ -57,7 +58,6 @@ const hosts: Speaker[] = [
   { name: 'Matilda da Rui', title: 'PauseAI', image: '/MatildaDaRui.jpeg' },
   { name: 'Irina Tavera', title: 'PauseAI', image: '/IrinaTavera.jpg' },
   { name: 'Maxime Fournes', title: 'PauseAI', image: '/MaximeFournes.jpg' },
-  { name: 'Didier Coeurnelle', title: 'PauseAI Belgium', image: '/DidierCoeurnelle.jpg' },
 ];
 
 const galleryPhotos = [
@@ -357,18 +357,21 @@ export default function PauseConLondon2026() {
 
       {/* Weekend speakers */}
       <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <h2 style={{ ...sectionHeading, marginBottom: '0.5rem' }}>Weekend speakers</h2>
           <p style={{ textAlign: 'center', color: colors.subtext, fontSize: '0.95rem', marginBottom: '2.5rem' }}>
             Talks and workshops on Saturday 5 and Sunday 6 September.
           </p>
           <div style={{
-            display: 'grid',
-            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
             gap: isMobile ? '1rem' : '1.25rem'
           }}>
             {weekendSpeakers.map((person) => (
-              <SpeakerCard key={person.name} person={person} isMobile={isMobile} />
+              <div key={person.name} style={{ width: isMobile ? 'calc(50% - 0.5rem)' : 'calc((100% - 3.75rem) / 4)' }}>
+                <SpeakerCard person={person} isMobile={isMobile} />
+              </div>
             ))}
           </div>
         </div>
@@ -376,7 +379,7 @@ export default function PauseConLondon2026() {
 
       {/* Hosts */}
       <section style={{ padding: isMobile ? '3rem 1.5rem' : '4rem 2rem' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <h2 style={sectionHeading}>Hosts</h2>
           <div style={{
             display: 'flex',
@@ -385,7 +388,7 @@ export default function PauseConLondon2026() {
             gap: isMobile ? '1rem' : '1.25rem'
           }}>
             {hosts.map((person) => (
-              <div key={person.name} style={{ width: isMobile ? 'calc(50% - 0.5rem)' : 'calc((100% - 2.5rem) / 3)' }}>
+              <div key={person.name} style={{ width: isMobile ? 'calc(50% - 0.5rem)' : 'calc((100% - 3.75rem) / 4)' }}>
                 <SpeakerCard person={person} isMobile={isMobile} />
               </div>
             ))}
