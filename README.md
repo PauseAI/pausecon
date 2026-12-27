@@ -95,7 +95,7 @@ These are the libraries and frameworks this project provides, identical to those
 Before you begin, ensure you have the following installed:
 
 - Node.js
-  minimum supported version is 16 (lts/gallium), tested up to version 23.2, version 22.11 is recommended
+  versions 18, 20, or 22 and later are supported, version 22.11 is recommended
 - npm (usually comes with Node.js)
 
 ## Getting started
